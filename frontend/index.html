@@ -9,15 +9,125 @@
   </head>
   <body>
     <header>
-      <span>Student Management System (SMS)</span>
+      <div class="container">
+        <h1>Student Management System (SMS)</h1>
+      </div>
     </header>
 
     <main>
-      <section id="students-display"></section>
+      <div class="container">
+        <section>
+          <form id="form">
+            <h3>Add Student</h3>
+            <div class="fields">
+              <div class="field-group">
+                <div class="field name-field">
+                  <label for="name">Full Name</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="e.g. Oggy Singh Bodywaliya"
+                  />
+                  <span>Name is required!</span>
+                </div>
+
+                <div class="field age-field">
+                  <label for="dob">DOB</label>
+                  <input id="dob" name="dob" type="date" required />
+                  <span>Age must be above 15!</span>
+                </div>
+
+                <div class="field gender-field">
+                  <label for="gender">Gender</label>
+                  <select id="gender" name="gender" required>
+                    <option value="" disabled selected>Select</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                  <span>Gender is required!</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field gender-field">
+                  <label for="blood-group">Blood Group</label>
+                  <select id="blood-group" name="blood-group" required>
+                    <option value="" disabled selected>Select</option>
+                    <option value="a+">A+</option>
+                    <option value="b+">B+</option>
+                    <option value="ab+">AB+</option>
+                    <option value="O+">O+</option>
+                    <option value="a-">A-</option>
+                    <option value="b-">B-</option>
+                    <option value="ab-">AB-</option>
+                    <option value="O-">O-</option>
+                  </select>
+                  <span>Blood Group is required!</span>
+                </div>
+
+                <div class="field address-field">
+                  <label for="address">Address</label>
+                  <input
+                    id="address"
+                    name="address"
+                    type="text"
+                    required
+                    placeholder="Street, City, PIN"
+                  />
+                  <span>Address is required!</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field marks-field">
+                  <label for="math-marks">Math Marks</label>
+                  <input
+                    id="math-marks"
+                    name="math-marks"
+                    type="number"
+                    placeholder="69"
+                  />
+                  <span>Math Marks is required!</span>
+                </div>
+
+                <div class="field marks-field">
+                  <label for="logic-marks">Logic Marks</label>
+                  <input
+                    id="logic-marks"
+                    name="logic-marks"
+                    type="number"
+                    placeholder="69"
+                  />
+                  <span>Logic Marks is required!</span>
+                </div>
+
+                <div class="field marks-field">
+                  <label for="ds-marks">DS Marks</label>
+                  <input
+                    id="ds-marks"
+                    name="ds-marks"
+                    type="number"
+                    placeholder="69"
+                  />
+                  <span>DS Marks is required!</span>
+                </div>
+              </div>
+              <button type="submit">Add Student</button>
+            </div>
+          </form>
+        </section>
+        <section id="students-display"></section>
+      </div>
     </main>
 
     <footer>
-      <p>Made with 🧠 by Anil</p>
+      <div class="container">
+        <span>Made with 🧠 by Anil</span>
+        <span>SMS · 2026</span>
+      </div>
     </footer>
   </body>
 
