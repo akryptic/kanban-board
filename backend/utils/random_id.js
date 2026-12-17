@@ -1,15 +1,13 @@
+const crypto = require("crypto");
+
 module.exports = {
-    getRandomId: (len = 10) => {
-        const str = 'abcdefghijklmnopqrstuvwxyz1234567890_-@';
-        let res = '';
-        for (let i = 0; i < len; ++i) {
-            res += str[Math.floor(Math.random() * str.length)];
-        }
+  getRandomId: () => {
+    const time = Date.now().toString(36).toUpperCase()
+    const rand = crypto.randomInt(0, 1679616).toString(36).padStart(4, "0").toUpperCase()
+    return `STU-${time}${rand}`;
+  },
 
-        return res + '__';
-    },
-
-    getRandomElement: (arr) => {
-        return arr[Math.floor(Math.random() * arr.length)]
-    }
-}
+  getRandomElement: (arr) => {
+    return arr[Math.floor(Math.random() * arr.length)];
+  },
+};
