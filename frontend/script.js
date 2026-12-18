@@ -12,4 +12,3 @@ const getStudents = async () => {
 };
 
 students = await getStudents();
-
