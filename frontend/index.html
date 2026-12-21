@@ -3,204 +3,127 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Management System</title>
+    <title>Document</title>
 
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./styles/app.css" />
   </head>
   <body>
     <header>
-      <div class="container">
-        <h1>Student Management System (SMS)</h1>
+      <div class="priority-bar">
+        <span>Filters: </span>
+        <button class="priority active">All</button>
+        <button class="priority">High</button>
+        <button class="priority">Medium</button>
+        <button class="priority">Low</button>
       </div>
+      <div class="search-bar">
+        <input
+          type="text"
+          name="search"
+          placeholder="Search for your tasks..."
+        />
+      </div>
+      <button id="add-btn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="lucide lucide-plus preview-icon"
+        >
+          <path d="M5 12h14" />
+          <path d="M12 5v14" />
+        </svg>
+      </button>
     </header>
 
     <main>
-      <div class="container">
-        <section>
-          <form id="form">
-            <h3>Add Student</h3>
-            <div class="fields">
-              <div class="field-group">
-                <div class="field name-field">
-                  <label for="name">Full Name</label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    required
-                    placeholder="e.g. Oggy Singh Bodywaliya"
-                  />
-                  <span>Name is required!</span>
-                </div>
+      <form id="form">
+        <label for="title">
+          <span>Title</span>
+          <input id="title" name="title" type="text" />
+        </label>
+        <label for="content">
+          <span>Content</span>
+          <textarea
+            name="content"
+            rows="10"
+            id="content"
+            name="content"
+          ></textarea>
+        </label>
+        <div class="priority-selector">
+          <span>Priority: </span>
+          <label for="p-high">
+            <input
+              type="radio"
+              checked
+              name="priority"
+              id="p-high"
+              value="high"
+            />
+          </label>
+          <label for="p-medium">
+            <input type="radio" name="priority" id="p-medium" value="medium" />
+          </label>
+          <label for="p-low">
+            <input type="radio" name="priority" id="p-low" value="low" />
+          </label>
+        </div>
+        <button>Add Note</button>
+      </form>
 
-                <div class="field age-field">
-                  <label for="dob">DOB</label>
-                  <input id="dob" name="dob" type="date" required />
-                  <span>Age must be above 15!</span>
-                </div>
-
-                <div class="field gender-field">
-                  <label for="gender">Gender</label>
-                  <select id="gender" name="gender" required>
-                    <option value="" disabled selected>Select</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                    <option value="other">Other</option>
-                  </select>
-                  <span>Gender is required!</span>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="field gender-field">
-                  <label for="blood-group">Blood Group</label>
-                  <select id="blood-group" name="blood-group" required>
-                    <option value="" disabled selected>Select</option>
-                    <option value="a+">A+</option>
-                    <option value="b+">B+</option>
-                    <option value="ab+">AB+</option>
-                    <option value="O+">O+</option>
-                    <option value="a-">A-</option>
-                    <option value="b-">B-</option>
-                    <option value="ab-">AB-</option>
-                    <option value="O-">O-</option>
-                  </select>
-                  <span>Blood Group is required!</span>
-                </div>
-
-                <div class="field address-field">
-                  <label for="address">Address</label>
-                  <input
-                    id="address"
-                    name="address"
-                    type="text"
-                    required
-                    placeholder="Street, City, PIN"
-                  />
-                  <span>Address is required!</span>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <div class="field marks-field">
-                  <label for="math-marks">Math Marks</label>
-                  <input
-                    id="math-marks"
-                    name="math-marks"
-                    type="number"
-                    placeholder="69"
-                  />
-                  <span>Math Marks is required!</span>
-                </div>
-
-                <div class="field marks-field">
-                  <label for="logic-marks">Logic Marks</label>
-                  <input
-                    id="logic-marks"
-                    name="logic-marks"
-                    type="number"
-                    placeholder="69"
-                  />
-                  <span>Logic Marks is required!</span>
-                </div>
-
-                <div class="field marks-field">
-                  <label for="ds-marks">DS Marks</label>
-                  <input
-                    id="ds-marks"
-                    name="ds-marks"
-                    type="number"
-                    placeholder="69"
-                  />
-                  <span>DS Marks is required!</span>
-                </div>
-              </div>
-              <button type="submit">Add Student</button>
-            </div>
-          </form>
-        </section>
-
-        <section id="students-display">
-          <h3>Students</h3>
-          <div id="stu-display">
-            <!-- Temporary Card -->
-            <div class="stu-card">
-              <div class="header">
-                <span>STU-MXSDH4CLLJCT</span>
-                <div class="btn-group">
-                  <button class="text-btn">View Marks</button>
-                  <button>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-pencil preview-icon"
-                    >
-                      <path
-                        d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
-                      />
-                      <path d="m15 5 4 4" />
-                    </svg>
-                  </button>
-                  <button>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      class="lucide lucide-trash preview-icon"
-                    >
-                      <path d="M10 11v6" />
-                      <path d="M14 11v6" />
-                      <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
-                      <path d="M3 6h18" />
-                      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div class="content">
-                <div class="img-container">
-                  <img
-                    src="./assets/avatars/male-2.png"
-                    alt="Chaman's Avatar"
-                  />
-                </div>
-                <div class="info">
-                  <h4>Oggy Singh Bodywaliya</h4>
-                  <div class="record-row">
-                    <p><span>DOB: </span>10/10/2010</p>
-                    <p><span>Age: </span>16</p>
-                  </div>
-                  <div class="record-row">
-                    <p><span>Gender: </span>Male</p>
-                    <p><span>Blood Group: </span>O+</p>
-                  </div>
-                  <p>
-                    <span>Address: </span>Avengers gali, Epstein Island, Earth
-                  </p>
-                </div>
-              </div>
-            </div>
+      <h4>Notes</h4>
+      <section id="note-holder">
+        <div class="note" data-priority="high">
+          <div class="header">
+            <h3>My Task 1</h3>
+            <button>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-pencil preview-icon"
+              >
+                <path
+                  d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                />
+                <path d="m15 5 4 4" />
+              </svg>
+            </button>
+            <button>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-trash preview-icon"
+              >
+                <path d="M10 11v6" />
+                <path d="M14 11v6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+                <path d="M3 6h18" />
+                <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+            </button>
           </div>
-        </section>
-      </div>
+          <p>- Bring some milk!</p>
+        </div>
+      </section>
     </main>
 
-    <footer>
-      <div class="container">
-        <span>Made with 🧠 by Anil</span>
-        <span>SMS · 2026</span>
-      </div>
-    </footer>
+    <script src="./scripts/main.js"></script>
   </body>
-
-  <script type="module" src="./script.js"></script>
 </html>
