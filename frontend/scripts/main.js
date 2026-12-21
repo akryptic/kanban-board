@@ -3,7 +3,6 @@ let fromMode = "add";
 let editNoteId = "";
 
 let notes = JSON.parse(localStorage.notes ?? "[]") ?? [];
-renderNotes();
 
 class Note {
   constructor(title, content, priority) {

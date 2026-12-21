@@ -1,0 +1,32 @@
+/* Yeah I am writting font config in theme, I make weired choices all the time, no big deal :) */
+@font-face {
+  font-family: "Afacad Flux";
+  src: url("../assets/fonts/AfacadFlux.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("../assets/fonts/InstrumentSans.ttf") format("truetype");
+  font-weight: 400 900;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  --clr-primary: #f4f4f5;
+  --clr-fg-inactive: #a1a1aa;
+  --clr-bg: #141416;
+  --clr-container: #1c1c20;
+  --clr-secondary: #25252b;
+  --clr-border: #2e2e36;
+  --clr-border-hover: #42424d;
+  --clr-high: #e57373;
+  --clr-medium: #e5a952;
+  --clr-low: #6ec484;
+
+  --font-title: "Afacad Flux", sans-serif;
+  --font-base: "Instrument Sans", sans-serif;
+}
