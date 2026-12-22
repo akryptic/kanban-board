@@ -384,7 +384,7 @@ main section #task-list {
 .task {
   border: 1px solid var(--clr-border);
   background-color: var(--clr-container);
-  max-height: 32rem;
+  height: 28rem;
   border-radius: 0.8rem;
   display: flex;
   flex-direction: column;
@@ -405,6 +405,7 @@ main section #task-list {
   border-radius: 0.4rem;
   border: 1px solid var(--clr-border);
   font-weight: 500;
+  text-transform: capitalize;
 
   .indicator {
     height: 1rem;
@@ -453,6 +454,8 @@ main section #task-list {
   height: 100%;
   overflow-y: scroll;
   padding: 1.6rem;
+  width: 100%;
+  overflow-x: hidden;
 
   h4 {
     font-weight: 600;
@@ -462,5 +465,8 @@ main section #task-list {
   p {
     margin-top: 0.8rem;
     color: var(--clr-fg-inactive);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
   }
 }
