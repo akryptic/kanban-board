@@ -17,7 +17,8 @@ button {
   }
 }
 
-input::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: var(--clr-fg-inactive);
   font-size: 1.4rem;
 }
@@ -31,58 +32,38 @@ header {
   background-color: var(--clr-bg);
   border-bottom: 2px solid var(--clr-border);
   padding: 1.2rem 1.6rem;
-
-  .container {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 1.6rem;
-
-    @media (min-width: 640px) {
-      gap: 3.2rem;
-      align-items: center;
-      flex-direction: row;
-    }
-  }
 }
 
 header .container {
-  .filters {
-    font-size: 1.2rem;
-    order: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6rem;
 
-    @media (min-width: 640px) {
-      order: 0;
-    }
-  }
-
-  .wrapper {
-    display: flex;
+  @media (min-width: 640px) {
+    gap: 3.2rem;
     align-items: center;
-    justify-content: center;
-    flex: 1;
-    gap: 1.6rem;
-
-    @media (min-width: 640px) {
-      gap: 3.2rem;
-    }
+    flex-direction: row;
   }
 }
 
 header .container .filters {
+  font-size: 1.2rem;
+  order: 1;
   width: 100%;
 
-  & > span {
-    margin-right: 0.8rem;
-    display: none;
-
-    @media (min-width: 640px) {
-      display: inline;
-    }
+  @media (min-width: 640px) {
+    order: 0;
+    width: fit-content;
   }
+}
+
+header .container .filters > span {
+  margin-right: 0.8rem;
+  display: none;
 
   @media (min-width: 640px) {
-    width: fit-content;
+    display: inline;
   }
 }
 
@@ -96,46 +77,23 @@ header .container .filters .wrapper {
   gap: 1.6rem;
   width: 100%;
 
-  button {
-    position: relative;
-    gap: 0.4rem;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-
-    @media (min-width: 640px) {
-      width: fit-content;
-    }
+  @media (min-width: 640px) {
+    width: fit-content;
   }
+}
 
-  button.active {
+header .container .filters .wrapper button {
+  position: relative;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  &.active {
     color: var(--clr-primary);
     background-color: var(--clr-secondary);
     border-radius: 0.4rem;
     padding: 0.4rem 0.8rem;
-  }
-
-  button[data-priority-filter] .indicator {
-    height: 0.8rem;
-    display: inline-block;
-    width: 0.8rem;
-    border-radius: 50%;
-  }
-
-  button[data-priority-filter="all"] .indicator {
-    background-color: var(--clr-primary);
-  }
-
-  button[data-priority-filter="high"] .indicator {
-    background-color: var(--clr-high);
-  }
-
-  button[data-priority-filter="medium"] .indicator {
-    background-color: var(--clr-medium);
-  }
-
-  button[data-priority-filter="low"] .indicator {
-    background-color: var(--clr-low);
   }
 
   @media (min-width: 640px) {
@@ -143,28 +101,244 @@ header .container .filters .wrapper {
   }
 }
 
-header .container > .wrapper {
-  .search-bar {
-    flex: 1;
-    border-radius: 0.6rem;
-    overflow: hidden;
-    padding: 0.8rem 1.6rem;
-    border: 1px solid var(--clr-border);
-    background-color: var(--clr-container);
-    display: flex;
-    gap: 0.8rem;
-    color: var(--clr-fg-inactive);
+header .container .filters .wrapper button[data-priority-filter] .indicator {
+  height: 0.8rem;
+  display: inline-block;
+  width: 0.8rem;
+  border-radius: 50%;
+}
 
-    &:focus-within {
-      color: var(--clr-primary);
-      border-color: var(--clr-border-hover);
+header
+  .container
+  .filters
+  .wrapper
+  button[data-priority-filter="all"]
+  .indicator {
+  background-color: var(--clr-primary);
+}
+
+header
+  .container
+  .filters
+  .wrapper
+  button[data-priority-filter="high"]
+  .indicator {
+  background-color: var(--clr-high);
+}
+
+header
+  .container
+  .filters
+  .wrapper
+  button[data-priority-filter="medium"]
+  .indicator {
+  background-color: var(--clr-medium);
+}
+
+header
+  .container
+  .filters
+  .wrapper
+  button[data-priority-filter="low"]
+  .indicator {
+  background-color: var(--clr-low);
+}
+
+header .container > .wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 1.6rem;
+
+  @media (min-width: 640px) {
+    gap: 3.2rem;
+  }
+}
+
+header .container > .wrapper .search-bar {
+  flex: 1;
+  border-radius: 0.6rem;
+  overflow: hidden;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid var(--clr-border);
+  background-color: var(--clr-container);
+  display: flex;
+  gap: 0.8rem;
+  color: var(--clr-fg-inactive);
+
+  &:focus-within {
+    color: var(--clr-primary);
+    border-color: var(--clr-border-hover);
+  }
+}
+
+header .container > .wrapper #add-btn {
+  background-color: var(--clr-primary);
+  color: var(--clr-bg);
+  border-radius: 0.6rem;
+  padding: 0.8rem 1.6rem;
+}
+
+dialog {
+  padding: 1.6rem;
+  border-radius: 0.8rem;
+  width: 90%;
+  max-width: 48rem;
+  max-height: 56rem;
+  background-color: var(--clr-container);
+  color: var(--clr-fg-inactive);
+  border: 2px solid var(--clr-border);
+
+  &[open] {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+  }
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(3px);
+  }
+}
+
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+dialog .title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  padding: 0 0.8rem 1.6rem;
+  border-bottom: 1px solid var(--clr-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+dialog form {
+  margin-top: 1.6rem;
+  padding-inline: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+dialog form > label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  &.err {
+    input,
+    textarea {
+      border-color: var(--clr-high);
+    }
+
+    p {
+      color: var(--clr-high);
     }
   }
+}
 
-  #add-btn {
-    background-color: var(--clr-primary);
-    color: var(--clr-bg);
-    border-radius: 0.6rem;
-    padding: 0.8rem 1.6rem;
+dialog form > label span {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+dialog form > label textarea {
+  resize: none;
+}
+
+dialog form > label input,
+dialog form > label textarea {
+  background-color: var(--clr-bg);
+  padding: 1.2rem 1.6rem;
+  border: 1px solid var(--clr-border);
+  border-radius: 0.6rem;
+
+  &:focus {
+    color: var(--clr-primary);
+    border-color: var(--clr-border-hover);
   }
+}
+
+dialog form > label p {
+  font-size: 1.2rem;
+}
+
+dialog form .priority-selector > span {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+}
+
+dialog form .priority-selector .wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+dialog form .priority-selector .wrapper label {
+  background-color: var(--clr-bg);
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  border: 1px solid var(--clr-border);
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:has(input:checked) {
+    background-color: var(--clr-container);
+    color: var(--clr-primary);
+    border-color: var(--clr-border-hover);
+  }
+
+  &:has(input[value="high"]) .indicator {
+    background-color: var(--clr-high);
+  }
+
+  &:has(input[value="medium"]) .indicator {
+    background-color: var(--clr-medium);
+  }
+
+  &:has(input[value="low"]) .indicator {
+    background-color: var(--clr-low);
+  }
+}
+
+dialog form .priority-selector .wrapper label .indicator {
+  height: 1rem;
+  display: inline-block;
+  width: 1rem;
+  border-radius: 50%;
+  margin-right: 0.2rem;
+}
+
+dialog form .priority-selector .wrapper label input {
+  display: none;
+}
+
+dialog form .actions {
+  display: flex;
+  gap: 1.6rem;
+}
+
+dialog form .actions button {
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+dialog form .actions button#cancel-form {
+  background-color: var(--clr-secondary);
+  border: 1px solid var(--clr-border);
+}
+
+dialog form .actions button#add-task {
+  background-color: var(--clr-primary);
+  color: var(--clr-bg);
 }

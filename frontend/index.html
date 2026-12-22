@@ -76,43 +76,86 @@
     </header>
 
     <main>
-      <form id="form">
-        <label for="title">
-          <span>Title</span>
-          <input id="title" name="title" type="text" />
-        </label>
-        <label for="content">
-          <span>Content</span>
-          <textarea
-            name="content"
-            rows="10"
-            id="content"
-            name="content"
-          ></textarea>
-        </label>
-        <div class="priority-selector">
-          <span>Priority: </span>
-          <label for="p-high">
-            <input
-              type="radio"
-              checked
-              name="priority"
-              id="p-high"
-              value="high"
-            />
-          </label>
-          <label for="p-medium">
-            <input type="radio" name="priority" id="p-medium" value="medium" />
-          </label>
-          <label for="p-low">
-            <input type="radio" name="priority" id="p-low" value="low" />
-          </label>
+      <dialog id="form-dialog">
+        <div class="title">
+          <h2>New Task</h2>
+          <button>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke="currentColor"
+              class="icon"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M6 18 18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
         </div>
-        <button>Add Note</button>
-      </form>
+        <form>
+          <label>
+            <span>Title</span>
+            <input
+              type="text"
+              name="title"
+              id="title"
+              placeholder="e.g. Make a shell in C"
+            />
+            <p></p>
+          </label>
 
-      <h4>Notes</h4>
-      <section id="note-holder"></section>
+          <!-- Yes I intentionaly added the err class to test style! -->
+          <label class="err">
+            <span>Content</span>
+            <textarea
+              name="title"
+              id="title"
+              rows="7"
+              placeholder="Read about pipes in a shell!"
+            ></textarea>
+            <p>Content must not be empty!</p>
+          </label>
+          <div class="priority-selector">
+            <span>Priroity</span>
+            <div class="wrapper">
+              <label>
+                <span class="indicator"></span>
+                <span>High</span>
+                <input
+                  type="radio"
+                  name="priority"
+                  value="high"
+                  id="p-high"
+                  checked
+                />
+              </label>
+              <label>
+                <span class="indicator"></span>
+                <span>Medium</span>
+                <input
+                  type="radio"
+                  name="priority"
+                  value="medium"
+                  id="p-medium"
+                />
+              </label>
+              <label>
+                <span class="indicator"></span>
+                <span>Low</span>
+                <input type="radio" name="priority" value="low" id="p-low" />
+              </label>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="cancel-form">Cancel</button>
+            <button id="add-task">Add Task</button>
+          </div>
+        </form>
+      </dialog>
     </main>
 
     <script src="./scripts/main.js"></script>
