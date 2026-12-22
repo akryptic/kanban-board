@@ -342,3 +342,125 @@ dialog form .actions button#add-task {
   background-color: var(--clr-primary);
   color: var(--clr-bg);
 }
+
+main section {
+  padding: 2rem;
+
+  h3 {
+    color: var(--clr-fg-inactive);
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--clr-border);
+
+    span {
+      font-size: 1.2rem;
+      background-color: var(--clr-container);
+      border-radius: 0.4rem;
+      padding: 0.2rem 0.4rem;
+      min-width: 2rem;
+      min-height: 2rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--clr-border);
+    }
+  }
+}
+
+main section #task-list {
+  padding: 1.6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.6rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1080px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.task {
+  border: 1px solid var(--clr-border);
+  background-color: var(--clr-container);
+  max-height: 32rem;
+  border-radius: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .meta {
+    padding: 0.8rem 1.6rem;
+    border-bottom: 1px solid var(--clr-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.task .meta p[data-priority] {
+  background-color: var(--clr-bg);
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  border: 1px solid var(--clr-border);
+  font-weight: 500;
+
+  .indicator {
+    height: 1rem;
+    display: inline-block;
+    width: 1rem;
+    border-radius: 50%;
+    margin-right: 0.2rem;
+  }
+}
+
+.task .meta {
+  p[data-priority="high"] {
+    color: var(--clr-high);
+
+    .indicator {
+      background-color: var(--clr-high);
+    }
+  }
+  p[data-priority="medium"] {
+    color: var(--clr-medium);
+
+    .indicator {
+      background-color: var(--clr-medium);
+    }
+  }
+  p[data-priority="low"] {
+    color: var(--clr-low);
+
+    .indicator {
+      background-color: var(--clr-low);
+    }
+  }
+}
+
+.task .meta .actions {
+  display: flex;
+  gap: 1.6rem;
+  color: var(--clr-fg-inactive);
+
+  button:last-child:hover {
+    color: var(--clr-high);
+  }
+}
+
+.task .content {
+  height: 100%;
+  overflow-y: scroll;
+  padding: 1.6rem;
+
+  h4 {
+    font-weight: 600;
+    font-size: 1.8rem;
+  }
+
+  p {
+    margin-top: 0.8rem;
+    color: var(--clr-fg-inactive);
+  }
+}
