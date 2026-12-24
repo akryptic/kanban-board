@@ -88,10 +88,12 @@ header .container .filters .wrapper button {
   align-items: center;
   justify-content: center;
   width: 100%;
+  transition: all 0.3s ease;
 
   &.active {
     color: var(--clr-primary);
     background-color: var(--clr-secondary);
+    border: 1px solid var(--clr-border-hover);
     border-radius: 0.4rem;
     padding: 0.4rem 0.8rem;
   }

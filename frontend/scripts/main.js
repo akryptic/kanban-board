@@ -1,4 +1,4 @@
-import { renderTasks } from "./task.js";
 import "./form.js";
+import { setFilter } from "./task.js";
 
-renderTasks();
+setFilter("all");

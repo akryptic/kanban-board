@@ -2,6 +2,40 @@ import { showForm } from "./form.js";
 import { getRandomId } from "./utils.js";
 
 let tasks = JSON.parse(localStorage.tasks ?? "[]");
+let filteredTasks = [];
+
+// Filter (lets see what BS I will do :/ )
+const filterBtns = document.querySelectorAll("button[data-priority-filter]");
+
+filterBtns.forEach((btn) =>
+  btn.addEventListener("click", (e) => {
+    filterBtns.forEach((fBtn) => fBtn.classList.remove("active"));
+    btn.classList.add("active");
+    const filter = btn.dataset.priorityFilter;
+    setFilter(filter);
+  }),
+);
+
+export function setFilter(filter) {
+  switch (filter) {
+    case "all":
+      filteredTasks = tasks;
+      break;
+    case "high":
+      filteredTasks = tasks.filter((t) => t.priority === "high");
+      break;
+    case "medium":
+      filteredTasks = tasks.filter((t) => t.priority === "medium");
+      break;
+    case "low":
+      filteredTasks = tasks.filter((t) => t.priority === "low");
+      break;
+    default:
+      alert("Somehting went terribelly wrong!!!!!");
+  }
+
+  renderTasks();
+}
 
 export class Task {
   constructor() {
@@ -55,7 +89,9 @@ taskList.addEventListener("click", deleteTask);
 export function renderTasks() {
   taskList.innerHTML = "";
 
-  tasks.forEach((task) => {
+  taskList.previousElementSibling.querySelector("span").textContent = filteredTasks.length;
+
+  filteredTasks.forEach((task) => {
     taskList.innerHTML += `
     <div class="task">
       <div class="meta">
